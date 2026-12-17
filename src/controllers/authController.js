@@ -10,6 +10,17 @@ import { authPayload } from "../utils/serialize.js";
 import { signToken } from "../utils/token.js";
 
 const normalizeEmail = (email) => String(email || "").trim().toLowerCase();
+const DEMO_EMAIL_DOMAIN = "@caresync.com";
+
+function isDemoAccountEmail(email) {
+  return normalizeEmail(email).endsWith(DEMO_EMAIL_DOMAIN);
+}
+
+function assertDemoAccountsAllowed(email, message) {
+  if (!env.demoAccountsEnabled && isDemoAccountEmail(email)) {
+    throw new ApiError(403, message);
+  }
+}
 
 export const register = asyncHandler(async (req, res) => {
   const {
@@ -35,6 +46,10 @@ export const register = asyncHandler(async (req, res) => {
   if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
     throw new ApiError(400, "Please enter a valid email address.");
   }
+  assertDemoAccountsAllowed(
+    cleanEmail,
+    "Demo account emails (@caresync.com) are disabled. Please register with your own email address."
+  );
   const passwordError = validatePassword(password);
   if (passwordError) throw new ApiError(400, passwordError);
 
@@ -100,6 +115,10 @@ export const login = asyncHandler(async (req, res) => {
   if (!cleanEmail || !password) {
     throw new ApiError(400, "Email and password are required.");
   }
+  assertDemoAccountsAllowed(
+    cleanEmail,
+    "Demo accounts are disabled. Please register or sign in with your own email address."
+  );
 
   const user = await User.findOne({ email: cleanEmail }).select("+passwordHash");
   if (!user) {

@@ -23,11 +23,15 @@ The API handles authentication (JWT + Google OAuth), specialist discovery with c
 
 The seed script (`npm run seed`) creates a full demo dataset for Fouad Al-Khateeb Hospital.
 
+These local seeded accounts work in development (`NODE_ENV !== "production"`):
+
 | Role | Email | Password |
 | --- | --- | --- |
 | Admin | `admin@caresync.com` | `Admin@1234` |
 | Doctor / Operator | `dr.arif@caresync.com` | `Doctor@123` |
 | Patient | `patient@caresync.com` | `Patient@123` |
+
+> **Demo accounts are disabled on the live production deployment.** Login or registration with any `@caresync.com` address returns `403` with a clear message (`Demo accounts are disabled. Please register or sign in with your own email address.`). New users who sign up with their own email are saved to MongoDB Atlas and can sign in immediately. Set `DEMO_ACCOUNTS_ENABLED=true` if you explicitly want seeded demo logins enabled in production.
 
 Seeded data includes **21 users**, **14 specialist profiles** (12 approved, 2 pending verification applications), **198 consultation slots**, **109 appointments**, **108 payment records**, **98 reviews**, **4 contact tickets** and sample licence documents in `public/credentials/`.
 
@@ -108,6 +112,7 @@ SMOKE_API_URL=https://caresync-api-xi.vercel.app npm run smoke
 | `MONGODB_URI` | Yes | Local `mongodb://127.0.0.1:27017/caresync_hospital` or MongoDB Atlas `mongodb+srv://…` |
 | `JWT_SECRET` | Yes in prod | Long random signing secret (≥ 32 chars) |
 | `JWT_EXPIRES_IN` | No | Token lifetime (default `7d`) |
+| `DEMO_ACCOUNTS_ENABLED` | No | Allow seeded `@caresync.com` demo logins/registration. Defaults to `true` in development and `false` in production. |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | No | Google OAuth 2.0 web client. Authorised redirect URI: `{API_URL}/api/auth/google/callback` |
 | `PAYMENT_MODE` | No | `demo` (default, built-in sandbox) or `sslcommerz` |
 | `SSLCOMMERZ_STORE_ID` / `SSLCOMMERZ_STORE_PASSWORD` | When `PAYMENT_MODE=sslcommerz` | SSLCommerz sandbox/live store credentials |
@@ -128,8 +133,8 @@ All responses follow `{ success: true, ... }` on success and `{ success: false, 
 ### Auth & profile
 | Method | Endpoint | Access | Description |
 | --- | --- | --- | --- |
-| `POST` | `/api/auth/register` | Public | Register patient or doctor/operator (password policy: ≥6 chars, upper + lower). Operators create a `pending` specialist profile. |
-| `POST` | `/api/auth/login` | Public | Email/password login → JWT. Suspended accounts are blocked. |
+| `POST` | `/api/auth/register` | Public | Register patient or doctor/operator (password policy: ≥6 chars, upper + lower); saved to MongoDB and returns JWT. Operators create a `pending` specialist profile. Demo `@caresync.com` emails are rejected with `403` in production. |
+| `POST` | `/api/auth/login` | Public | Email/password login → JWT. Suspended accounts are blocked. Demo `@caresync.com` accounts are blocked with `403` in production; own-email accounts authenticate normally. |
 | `GET` | `/api/auth/me` | Private | Current user + fresh role/profile from DB. |
 | `GET` | `/api/auth/google` | Public | Starts Google OAuth. |
 | `GET` | `/api/auth/google/callback` | Public | Exchanges Google code, links/creates user, redirects to `${CLIENT_URL}/auth/callback?token=…`. |

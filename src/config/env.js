@@ -11,10 +11,15 @@ const clientUrl = stripTrailingSlash(process.env.CLIENT_URL || "http://localhost
 const paymentMode = (process.env.PAYMENT_MODE || "demo").toLowerCase();
 const sslStoreId = process.env.SSLCOMMERZ_STORE_ID || "";
 const sslStorePassword = process.env.SSLCOMMERZ_STORE_PASSWORD || "";
+const nodeEnv = process.env.NODE_ENV || "development";
+const demoAccountsFlag = String(process.env.DEMO_ACCOUNTS_ENABLED || "").toLowerCase();
 
 export const env = {
-  nodeEnv: process.env.NODE_ENV || "development",
-  isProduction: process.env.NODE_ENV === "production",
+  nodeEnv,
+  isProduction: nodeEnv === "production",
+  // Seeded demo accounts (@caresync.com) are blocked in production unless
+  // DEMO_ACCOUNTS_ENABLED=true is set explicitly. Enabled by default in dev.
+  demoAccountsEnabled: demoAccountsFlag ? demoAccountsFlag === "true" : nodeEnv !== "production",
   port,
   apiUrl,
   clientUrl,
