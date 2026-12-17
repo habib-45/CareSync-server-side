@@ -1,0 +1,78 @@
+export const ROLES = ["patient", "operator", "admin"];
+
+export const HOSPITAL = {
+  name: "Fouad Al-Khateeb Hospital",
+  shortName: "FAKH",
+  city: "Cox's Bazar",
+  address: "Hospital Road, Kolatoli, Cox's Bazar 4700, Bangladesh",
+  affiliation: "Fouad Al-Khateeb Hospital, Cox's Bazar",
+  hotline: "+880 341 523 100",
+  emergency: "+880 341 523 999",
+  email: "care@caresynchealth.com",
+  supportEmail: "support@caresynchealth.com",
+  mapEmbedUrl:
+    "https://www.google.com/maps?q=Cox%27s+Bazar%2C+Bangladesh&output=embed",
+};
+
+export const DEPARTMENTS = [
+  {
+    slug: "cardiology",
+    name: "Cardiology",
+    tagline: "Heart & vascular care",
+    description:
+      "Preventive heart checks, hypertension and cholesterol management, arrhythmia and post-cardiac-event follow-up.",
+    conditions: ["Chest discomfort", "High blood pressure", "Palpitations", "High cholesterol"],
+  },
+  {
+    slug: "neurology",
+    name: "Neurology",
+    tagline: "Brain, spine & nerves",
+    description:
+      "Evaluation of headache and migraine, stroke risk, seizure disorders, neuropathy and memory concerns.",
+    conditions: ["Migraine", "Seizures", "Stroke risk", "Numbness or tremor"],
+  },
+  {
+    slug: "pediatrics",
+    name: "Pediatrics",
+    tagline: "Child & adolescent health",
+    description:
+      "Newborn and child wellness visits, immunization guidance, pediatric infections, asthma and growth monitoring.",
+    conditions: ["Child fever", "Growth & nutrition", "Childhood asthma", "Immunization"],
+  },
+  {
+    slug: "dermatology",
+    name: "Dermatology",
+    tagline: "Skin, hair & nails",
+    description:
+      "Evidence-based care for acne, eczema, psoriasis, hair fall, pigmentation and chronic skin allergies.",
+    conditions: ["Acne", "Eczema", "Hair fall", "Skin allergy"],
+  },
+  {
+    slug: "orthopedics",
+    name: "Orthopedics",
+    tagline: "Bones, joints & mobility",
+    description:
+      "Joint pain, sports injuries, fracture follow-up, osteoporosis and rehabilitation planning for all ages.",
+    conditions: ["Knee pain", "Back pain", "Sports injury", "Fracture follow-up"],
+  },
+  {
+    slug: "general-medicine",
+    name: "General Medicine",
+    tagline: "Everyday & preventive care",
+    description:
+      "Fever, diabetes, respiratory infections, routine health screening and whole-person primary care.",
+    conditions: ["Fever & infection", "Diabetes", "Respiratory illness", "Health screening"],
+  },
+];
+
+export const DEPARTMENT_SLUGS = DEPARTMENTS.map((d) => d.slug);
+
+export const APPOINTMENT_STATUSES = [
+  "pending",
+  "confirmed",
+  "in-progress",
+  "completed",
+  "cancelled",
+];
+
+export const SLOT_MODES = ["In-Person", "Online"];
