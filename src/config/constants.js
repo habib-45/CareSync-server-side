@@ -67,6 +67,49 @@ export const DEPARTMENTS = [
 
 export const DEPARTMENT_SLUGS = DEPARTMENTS.map((d) => d.slug);
 
+export const PARTNER_CENTERS = [
+  {
+    id: "fakh",
+    name: "Fouad Al-Khateeb Hospital",
+    type: "Flagship Hospital Partner",
+    address: "Hospital Road, Kolatoli, Cox's Bazar 4700",
+    phone: "+880 341 523 100",
+    hours: "Outpatient: 8:00 AM – 10:00 PM · Emergency: 24/7",
+    services: ["Specialist OPD", "24/7 Emergency", "In-patient care", "Telehealth studio"],
+    primary: true,
+  },
+  {
+    id: "bay-imaging",
+    name: "Bay Imaging & Diagnostics",
+    type: "Diagnostic Partner",
+    address: "Main Road, Jhilwanja, Cox's Bazar",
+    phone: "+880 341 523 220",
+    hours: "Daily: 7:30 AM – 9:00 PM",
+    services: ["Digital X-ray", "Ultrasound", "ECG & ECHO", "Pathology lab"],
+    primary: false,
+  },
+  {
+    id: "kolatoli-pharmacy",
+    name: "Kolatoli Care Pharmacy",
+    type: "Pharmacy Partner",
+    address: "Hotel Motel Zone, Kolatoli, Cox's Bazar",
+    phone: "+880 341 523 330",
+    hours: "Open 24 hours",
+    services: ["Prescription dispensing", "Home delivery", "Chronic care refills"],
+    primary: false,
+  },
+  {
+    id: "caresync-telehealth",
+    name: "CareSync Telehealth Studio",
+    type: "Digital Care Partner",
+    address: "Inside Fouad Al-Khateeb Hospital, Cox's Bazar",
+    phone: "+880 1710 445 500",
+    hours: "Daily: 8:00 AM – 11:00 PM",
+    services: ["Secure video consultations", "E-prescriptions", "Follow-up care"],
+    primary: false,
+  },
+];
+
 export const APPOINTMENT_STATUSES = [
   "pending",
   "confirmed",
