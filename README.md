@@ -90,11 +90,7 @@ npm run smoke
 
 It verifies **64 checks** across public catalogue/filter/sort/pagination, auth + role guards, slot identity injection and overlap `409`, booking and double-booking `409`, the demo payment flow, AI triage, contact tickets, aggregation analytics and admin endpoints.
 
-Run it against the live deployment with:
-
-```bash
-SMOKE_API_URL=https://caresync-api-xi.vercel.app npm run smoke
-```
+The smoke suite signs in with the seeded demo accounts, so it runs against **local development** where demo logins are enabled by default. The production deployment blocks `@caresync.com` demo logins with `403`, so the smoke suite is not intended to run against production unless you explicitly set `DEMO_ACCOUNTS_ENABLED=true` there.
 
 > The smoke test creates its own patient accounts, a future slot, a paid appointment and a support ticket using unique values, so it can be re-run safely against a dev database. Re-run `npm run seed` afterwards if you want to restore the clean demo dataset.
 
@@ -286,8 +282,9 @@ server/
 | `CLIENT_URL` | `https://caresync-fakh.vercel.app` |
 | `EXTRA_ORIGINS` | `http://localhost:3000` |
 | `PAYMENT_MODE` | `demo` (switch to `sslcommerz` + sandbox store keys for SSLCommerz) |
+| `DEMO_ACCOUNTS_ENABLED` | `false` (seeded `@caresync.com` demo logins/registration return a clear `403` error; own-email sign-ups work normally) |
 
-Deploy with `vercel deploy --prod --project caresync-api`. After the first deploy — or whenever you want to reset the demo data — run `MONGODB_URI="<atlas-uri>" npm run seed` and then `SMOKE_API_URL=https://caresync-api-xi.vercel.app npm run smoke` to verify all 64 checks against production.
+Deploy with `vercel deploy --prod --project caresync-api`. After the first deploy — or whenever you want to reset the demo data — run `MONGODB_URI="<atlas-uri>" npm run seed` (note: this recreates the seeded demo profiles, which stay blocked from logging in on production unless `DEMO_ACCOUNTS_ENABLED=true`). Verify the live API with `curl https://caresync-api-xi.vercel.app/api/health` and a browser registration on the client; run the 64-check smoke suite locally with `npm run smoke`.
 
 **Alternative (long-lived Node host, e.g. Render):**
 - Build command: `npm install`
