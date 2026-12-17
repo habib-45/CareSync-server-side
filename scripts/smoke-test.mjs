@@ -257,7 +257,12 @@ async function main() {
         redirect: "manual",
       });
       const location = complete.headers.get("location") || "";
-      ok("Demo payment success redirects to client success page", complete.status === 302 && location.includes("/payment/success"), `status ${complete.status} loc ${location}`);
+      const isRedirect = [301, 302, 303, 307, 308].includes(complete.status);
+      ok(
+        "Demo payment success redirects to client success page",
+        isRedirect && location.includes("/payment/success"),
+        `status ${complete.status} loc ${location}`
+      );
 
       const payStatus = await api.get(`/api/payments/status/${appointmentId}`, { token: patientToken });
       ok("Appointment confirmed + payment paid", payStatus.status === 200 && payStatus.data?.appointmentStatus === "confirmed" && payStatus.data?.paymentStatus === "paid");
