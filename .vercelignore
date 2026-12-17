@@ -1,0 +1,8 @@
+.env
+.env.local
+.data
+.cache
+scripts/start-db.mjs
+scripts/smoke-test.mjs
+README.md
+*.log
