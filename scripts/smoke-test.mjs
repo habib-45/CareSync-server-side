@@ -186,7 +186,7 @@ async function main() {
   ok("Operator creates a slot (201)", slotCreated.status === 201 && Boolean(slotCreated.data?.slot?.id || slotCreated.data?.slot?._id));
   const createdSlot = slotCreated.data?.slot;
   if (createdSlot) {
-    ok("Doctor identity injected from session (spoof ignored)", createdSlot.doctorName === "Dr. Arif Hossain" || createdSlot.doctorName === "Arif Hossain" || createdSlot.doctorName !== "Spoofed Doctor");
+    ok("Doctor identity injected from session (spoof ignored)", createdSlot.doctorName === operatorLogin.data.user.name && createdSlot.doctorName !== "Spoofed Doctor");
     ok("Department + affiliation injected server-side", createdSlot.department === "cardiology" && /Fouad Al-Khateeb/.test(createdSlot.clinicAffiliation || ""));
     ok("Slot starts available", createdSlot.status === "available");
   }
