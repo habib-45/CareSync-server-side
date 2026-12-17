@@ -15,6 +15,7 @@ import {
 } from "../utils/helpers.js";
 import { isValidId } from "../utils/token.js";
 import {
+  PAYMENT_HOLD_MINUTES,
   attachLatestPayments,
   releaseExpiredHolds,
   releaseSlot,
@@ -124,6 +125,7 @@ export const createAppointment = asyncHandler(async (req, res) => {
       fee: slot.fee,
       status: "pending",
       paymentStatus: "unpaid",
+      holdExpiresAt: new Date(Date.now() + PAYMENT_HOLD_MINUTES * 60 * 1000),
     });
 
     await Slot.updateOne(

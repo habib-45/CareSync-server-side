@@ -12,6 +12,7 @@ import {
   markPaymentPaid,
   validateSslcommerzPayment,
 } from "../services/paymentService.js";
+import { releaseExpiredHolds } from "../services/appointmentService.js";
 
 const shape = (doc) => {
   if (!doc) return null;
@@ -34,6 +35,7 @@ export const initPayment = asyncHandler(async (req, res) => {
   const { appointmentId } = req.body || {};
   if (!isValidId(appointmentId)) throw new ApiError(400, "A valid appointment id is required.");
 
+  await releaseExpiredHolds();
   const appointment = await Appointment.findById(appointmentId).populate("doctor", "name email phone");
   if (!appointment) throw new ApiError(404, "Appointment not found.");
   if (String(appointment.patient) !== String(req.user._id)) {

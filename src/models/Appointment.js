@@ -54,6 +54,7 @@ const appointmentSchema = new mongoose.Schema(
       enum: ["unpaid", "paid", "refunded"],
       default: "unpaid",
     },
+    holdExpiresAt: { type: Date },
     checkedIn: { type: Boolean, default: false },
     checkedInAt: { type: Date },
     prescription: { type: prescriptionSchema, default: () => ({}) },

@@ -4,13 +4,21 @@ import { Slot } from "../models/Slot.js";
 
 const HOLD_MINUTES = 30;
 
-/** Cancels unpaid pending bookings whose payment window elapsed and frees their slots. */
+export const PAYMENT_HOLD_MINUTES = 30;
+
+/** Cancels unpaid pending bookings whose payment hold elapsed and frees their slots. */
 export async function releaseExpiredHolds() {
-  const cutoff = new Date(Date.now() - HOLD_MINUTES * 60 * 1000);
+  const now = new Date();
   const expired = await Appointment.find({
     status: "pending",
     paymentStatus: "unpaid",
-    createdAt: { $lt: cutoff },
+    $or: [
+      { holdExpiresAt: { $lt: now } },
+      {
+        holdExpiresAt: { $exists: false },
+        createdAt: { $lt: new Date(now.getTime() - HOLD_MINUTES * 60 * 1000) },
+      },
+    ],
   }).select("_id slot");
 
   if (!expired.length) return 0;
